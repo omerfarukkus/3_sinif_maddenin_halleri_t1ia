@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maddenin Halleri Testi - 3. Sınıf</title>
+<!-- Google Fonts: Quicksand (Tüm alanlar için tek font) -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+--primary-color: #4A90E2;
+--secondary-color: #FF6B6B;
+--success-color: #2ECC71;
+--text-color: #2c3e50; /* Siyah/Koyu Gri Yazı Rengi */
+--bg-paper: #fffdf0;
+--line-color: #a8d0e6;
+--heart-color: #e74c3c;
+
+/* Seçenek Renkleri (Pastel Arka Planlar ve Canlı Kenarlar) */
+--opt-1-bg: #FFD3E0;
+--opt-1-border: #FF6B9B;
+--opt-2-bg: #D4F1F4;
+--opt-2-border: #189AB4;
+--opt-3-bg: #FFF5BA;
+--opt-3-border: #F39C12;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+user-select: none;
+}
+
+body {
+font-family: 'Quicksand', sans-serif;
+background-color: #f0f4f8;
+background-image: repeating-linear-gradient(transparent, transparent 29px, var(--line-color) 30px);
+background-attachment: local;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--text-color);
+padding: 20px;
+}
+
+.quiz-container {
+background-color: var(--bg-paper);
+background-image: repeating-linear-gradient(transparent, transparent 29px, var(--line-color) 30px);
+background-attachment: local;
+width: 100%;
+max-width: 420px;
+border-radius: 20px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+position: relative;
+overflow: hidden;
+border: 1px solid #ddd;
+min-height: 680px;
+display: flex;
+flex-direction: column;
+}
+
+.quiz-container::before {
+content: '';
+position: absolute;
+left: 50px;
+top: 0;
+bottom: 0;
+width: 2px;
+background-color: #ff9999;
+z-index: 0;
+box-shadow: 2px 0 0 rgba(0,0,0,0.05);
+}
+
+/* --- GİRİŞ EKRANI --- */
+.start-screen {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(255, 253, 240, 0.98);
+z-index: 20;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 30px;
+text-align: center;
+}
+
+.game-title {
+font-family: 'Quicksand', sans-serif;
+font-weight: 800;
+font-size: 2.2rem;
+color: var(--primary-color);
+margin-bottom: 20px;
+line-height: 1.3;
+}
+
+.rules-box {
+background: white;
+border: 2px dashed var(--line-color);
+padding: 20px;
+border-radius: 15px;
+margin-bottom: 30px;
+width: 100%;
+}
+
+.rule-item {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 12px;
+font-size: 1.1rem;
+font-weight: 700;
+color: #555;
+text-align: left;
+}
+
+.start-btn {
+background: linear-gradient(to bottom, #4A90E2, #357ABD);
+color: white;
+border: none;
+padding: 15px 60px;
+border-radius: 50px;
+font-size: 1.5rem;
+font-family: 'Quicksand', sans-serif;
+font-weight: 700;
+cursor: pointer;
+box-shadow: 0 5px 0 #2c5f94;
+transition: transform 0.1s;
+}
+
+.start-btn:active {
+transform: translateY(5px);
+box-shadow: none;
+}
+
+/* --- OYUN ALANI --- */
+.header {
+padding: 15px 15px 15px 65px;
+background: rgba(255, 255, 255, 0.95);
+border-bottom: 2px solid var(--line-color);
+z-index: 1;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.header-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%;
+}
+
+/* CAN GÖSTERGESİ */
+.lives-container {
+display: flex;
+align-items: center;
+gap: 5px;
+background: #fff0f0;
+padding: 5px 10px;
+border-radius: 20px;
+border: 1px solid #ffcccc;
+}
+
+.life-heart {
+color: var(--heart-color);
+transition: all 0.3s ease;
+}
+
+.life-heart.lost {
+color: #ccc;
+transform: scale(0.8);
+}
+
+.score-box {
+background: var(--primary-color);
+color: white;
+padding: 5px 12px;
+border-radius: 50px;
+font-weight: 700;
+font-size: 1rem;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.question-counter {
+font-size: 0.9rem;
+color: #666;
+font-weight: 600;
+align-self: flex-end;
+margin-right: 5px;
+}
+
+.question-area {
+flex-grow: 1;
+padding: 20px 20px 20px 70px;
+z-index: 1;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.question-text {
+font-size: 1.3rem;
+font-weight: 700;
+margin-bottom: 25px;
+line-height: 1.5;
+color: var(--text-color);
+background: rgba(255,255,255,0.7);
+padding: 15px;
+border-radius: 12px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.options-grid {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.option-btn {
+border-radius: 50px;
+padding: 10px 15px; /* İç boşluk ayarı */
+font-family: 'Quicksand', sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s ease;
+text-align: left;
+position: relative;
+box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+border-width: 3px;
+border-style: solid;
+
+/* Flexbox ile harf ve yazıyı hizalama */
+display: flex;
+align-items: center;
+gap: 15px;
+color: var(--text-color); /* Yazı rengi siyah */
+}
+
+/* Yuvarlak Harf Kısmı (A, B, C) */
+.letter-badge {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 40px;
+height: 40px;
+border-radius: 50%; /* Tam yuvarlak */
+color: white;
+font-weight: 800;
+flex-shrink: 0; /* Küçülmesini engelle */
+font-size: 1.2rem;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 1. Seçenek Renkleri (Pembe Tema) */
+.options-grid button:nth-child(1) {
+background-color: var(--opt-1-bg);
+border-color: var(--opt-1-border);
+}
+.options-grid button:nth-child(1) .letter-badge {
+background-color: var(--opt-1-border);
+}
+
+/* 2. Seçenek Renkleri (Mavi Tema) */
+.options-grid button:nth-child(2) {
+background-color: var(--opt-2-bg);
+border-color: var(--opt-2-border);
+}
+.options-grid button:nth-child(2) .letter-badge {
+background-color: var(--opt-2-border);
+}
+
+/* 3. Seçenek Renkleri (Sarı/Turuncu Tema) */
+.options-grid button:nth-child(3) {
+background-color: var(--opt-3-bg);
+border-color: var(--opt-3-border);
+}
+.options-grid button:nth-child(3) .letter-badge {
+background-color: var(--opt-3-border);
+}
+
+.option-btn:active {
+transform: translateY(4px);
+box-shadow: none !important;
+}
+
+.option-btn.correct {
+background-color: var(--success-color) !important;
+border-color: #27ae60 !important;
+color: white !important; /* Doğru olunca yazı beyaz olsun */
+box-shadow: 0 4px 0 #219150 !important;
+}
+/* Doğru olduğunda harf kısmının rengi de uyumlu olsun */
+.option-btn.correct .letter-badge {
+background-color: white;
+color: var(--success-color);
+}
+
+.option-btn.incorrect {
+background-color: var(--secondary-color) !important;
+border-color: #c0392b !important;
+color: white !important;
+box-shadow: 0 4px 0 #96281b !important;
+opacity: 0.9;
+}
+/* Yanlış olduğunda harf kısmının rengi */
+.option-btn.incorrect .letter-badge {
+background-color: white;
+color: var(--secondary-color);
+}
+
+.feedback {
+margin-top: 20px;
+font-weight: 800;
+text-align: center;
+font-size: 1.1rem;
+min-height: 25px;
+background: white;
+display: inline-block;
+align-self: center;
+padding: 5px 15px;
+border-radius: 20px;
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+@keyframes pulse-anim {
+0% { transform: scale(1); }
+50% { transform: scale(1.1); }
+100% { transform: scale(1); }
+}
+
+.pulse {
+animation: pulse-anim 0.5s ease-in-out;
+}
+
+/* SONUÇ EKRANI */
+.result-screen {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: var(--bg-paper);
+background-image: repeating-linear-gradient(transparent, transparent 29px, var(--line-color) 30px);
+z-index: 30;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+text-align: center;
+display: none;
+}
+
+.result-title {
+font-family: 'Quicksand', sans-serif;
+font-weight: 800;
+font-size: 2.2rem;
+color: var(--primary-color);
+margin-bottom: 10px;
+}
+
+.final-score {
+font-family: 'Quicksand', sans-serif;
+font-weight: 800;
+font-size: 4.5rem;
+color: var(--text-color);
+margin: 10px 0;
+}
+
+.badge {
+font-size: 4rem;
+margin-bottom: 10px;
+animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+40% {transform: translateY(-20px);}
+60% {transform: translateY(-10px);}
+}
+
+@media (max-width: 480px) {
+body { padding: 0; }
+.quiz-container { height: 100vh; max-width: 100%; border-radius: 0; }
+.question-text { font-size: 1.1rem; }
+.start-screen { padding: 20px; }
+.game-title { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+
+<!-- GİRİŞ EKRANI -->
+<div id="start-screen" class="start-screen">
+<div class="badge">🎒</div>
+<h1 class="game-title">3. SINIF<br>MADDENİN HALLERİ<br>TESTİ</h1>
+
+<div class="rules-box">
+<div class="rule-item">
+<i data-lucide="heart" fill="#e74c3c" color="#e74c3c"></i>
+<span>4 Can Hakkın Var!</span>
+</div>
+<div class="rule-item">
+<i data-lucide="check-circle" color="#2ECC71"></i>
+<span>Doğru: <b style="color:#2ECC71">+10 Puan</b></span>
+</div>
+<div class="rule-item">
+<i data-lucide="x-circle" color="#FF6B6B"></i>
+<span>Yanlış: <b style="color:#FF6B6B">-5 Puan / -1 Can</b></span>
+</div>
+<div class="rule-item">
+<i data-lucide="help-circle" color="#4A90E2"></i>
+<span>Toplam 12 Soru</span>
+</div>
+</div>
+
+<button class="start-btn" onclick="startGame()">BAŞLA</button>
+</div>
+
+<!-- OYUN EKRANI -->
+<div id="game-screen" style="display: none;">
+<div class="header">
+<div class="header-top">
+<!-- CAN GÖSTERGESİ -->
+<div class="lives-container" id="lives-container">
+<!-- JS ile kalpler buraya gelecek -->
+</div>
+
+<div class="score-box">
+<i data-lucide="star" size="18" fill="white"></i> 
+<span id="score">0</span>
+</div>
+</div>
+<div class="question-counter">Soru <span id="current-q">1</span> / 12</div>
+</div>
+
+<div class="question-area">
+<div id="question-text" class="question-text">
+Soru yükleniyor...
+</div>
+
+<div class="options-grid" id="options-container">
+<!-- Butonlar JS ile buraya gelecek -->
+</div>
+
+<div id="feedback" class="feedback"></div>
+</div>
+</div>
+
+<!-- SONUÇ EKRANI -->
+<div id="result-screen" class="result-screen">
+<div class="badge" id="result-icon">🏆</div>
+<h2 class="result-title" id="result-title">Test Bitti!</h2>
+<p style="font-size: 1.2rem; font-weight: 600;">Toplam Puanın:</p>
+<div class="final-score" id="final-score">0</div>
+<p id="result-message" style="margin-bottom: 30px; color:#555; font-weight:600; font-size: 1.1rem;">Harika iş çıkardın!</p>
+<button class="start-btn" onclick="restartQuiz()">TEKRAR OYNA</button>
+</div>
+</div>
+
+<script>
+lucide.createIcons();
+
+// 1. İÇERİK: Sorular Dizisi
+const questions = [
+{ text: "Aşağıdaki varlıklardan hangisi 'Katı' maddelere örnektir?", options: ["Süt", "Tahta Kalem", "Su Buharı"], correct: 1 },
+{ text: "Musluktan akan su, maddenin hangi haline örnektir?", options: ["Sıvı", "Katı", "Gaz"], correct: 0 },
+{ text: "Hangisinin belli bir şekli yoktur ve bulunduğu kabın tamamını doldurur?", options: ["Silgi", "Meyve Suyu", "Parfüm Kokusu"], correct: 2 },
+{ text: "Buz eridiği zaman maddenin hangi haline dönüşür?", options: ["Katı", "Sıvı", "Gaz"], correct: 1 },
+{ text: "Çaydanlıktan çıkan buhar, maddenin hangi halidir?", options: ["Sıvı", "Gaz", "Katı"], correct: 1 },
+{ text: "Aşağıdakilerden hangisi akışkandır ve konulduğu kabın şeklini alır?", options: ["Taş", "Portakal Suyu", "Kitap"], correct: 1 },
+{ text: "Aşağıdakilerden hangisi sıkıştırılabilir ve yayılabilir?", options: ["Hava", "Demir", "Buz"], correct: 0 },
+{ text: "Hangi seçenekteki madde kırılgandır ve belli bir şekli vardır?", options: ["Zeytinyağı", "Cam Bardak", "Egzoz Dumanı"], correct: 1 },
+{ text: "Balona üflediğimizde balonu şişiren madde hangi haldedir?", options: ["Katı", "Sıvı", "Gaz"], correct: 2 },
+{ text: "Aşağıdakilerden hangisi hem sıvı hem de içilebilir bir maddedir?", options: ["Ayran", "Ekmek", "Duman"], correct: 0 },
+{ text: "Yere düşen bir taşın şekli değişmez. Çünkü taş .......... bir maddedir.", options: ["Sıvı", "Gaz", "Katı"], correct: 2 },
+{ text: "Yağmur damlaları maddenin hangi haline örnektir?", options: ["Gaz", "Sıvı", "Katı"], correct: 1 }
+];
+
+// 2. DEĞİŞKENLER
+let currentQuestionIndex = 0;
+let score = 0;
+let lives = 4; // 4 Can Hakkı
+let isAnswered = false;
+
+// HTML Elementleri
+const startScreen = document.getElementById("start-screen");
+const gameScreen = document.getElementById("game-screen");
+const resultScreen = document.getElementById("result-screen");
+const questionTextEl = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const scoreEl = document.getElementById("score");
+const currentQEl = document.getElementById("current-q");
+const feedbackEl = document.getElementById("feedback");
+const finalScoreEl = document.getElementById("final-score");
+const resultMessageEl = document.getElementById("result-message");
+const resultIconEl = document.getElementById("result-icon");
+const resultTitleEl = document.getElementById("result-title");
+const livesContainer = document.getElementById("lives-container");
+
+function startGame() {
+startScreen.style.display = "none";
+gameScreen.style.display = "block";
+initGame();
+}
+
+function initGame() {
+currentQuestionIndex = 0;
+score = 0;
+lives = 4; // Canları sıfırla
+resultScreen.style.display = "none";
+updateScore();
+renderLives();
+renderQuestion();
+}
+
+// Canları Ekrana Çizme (Kalp İkonları)
+function renderLives() {
+livesContainer.innerHTML = "";
+for (let i = 0; i < 4; i++) {
+const heart = document.createElement("i");
+
+if (i < lives) {
+// Dolu Kalp
+heart.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#e74c3c" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+heart.classList.add("life-heart");
+} else {
+// Kırık/Boş Kalp (Gri)
+heart.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+heart.classList.add("life-heart", "lost");
+}
+livesContainer.appendChild(heart);
+}
+}
+
+function renderQuestion() {
+isAnswered = false;
+const currentQuestion = questions[currentQuestionIndex];
+
+questionTextEl.textContent = currentQuestion.text;
+currentQEl.textContent = currentQuestionIndex + 1;
+
+optionsContainer.innerHTML = "";
+feedbackEl.style.opacity = "0";
+feedbackEl.className = "feedback"; // Classları sıfırla
+
+currentQuestion.options.forEach((option, index) => {
+const btn = document.createElement("button");
+btn.classList.add("option-btn");
+const prefix = String.fromCharCode(65 + index);
+
+// DEĞİŞİKLİK: Yuvarlak harf (badge) yapısı ve siyah yazı
+btn.innerHTML = `<span class="letter-badge">${prefix}</span> ${option}`;
+
+btn.onclick = () => checkAnswer(index, btn);
+optionsContainer.appendChild(btn);
+});
+}
+
+function checkAnswer(selectedIndex, selectedBtn) {
+if (isAnswered) return;
+isAnswered = true;
+
+const currentQuestion = questions[currentQuestionIndex];
+const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+if (selectedIndex === currentQuestion.correct) {
+// DOĞRU
+score += 10;
+selectedBtn.classList.add("correct");
+showFeedback("Harikasın! +10 Puan Kazandın 🌟", "#2ECC71", true);
+setTimeout(nextQuestion, 1500);
+} else {
+// YANLIŞ
+score -= 5;
+if (score < 0) score = 0;
+
+lives--; // Can azalt
+renderLives(); // Canları güncelle
+
+selectedBtn.classList.add("incorrect");
+buttons[currentQuestion.correct].classList.add("correct"); // Doğruyu göster
+
+if (lives > 0) {
+showFeedback("Üzgünüm, 5 Puan Kaybettin. 😔", "#FF6B6B", false);
+setTimeout(nextQuestion, 2000);
+} else {
+showFeedback("Eyvah! Canların bitti.", "#e74c3c", false);
+setTimeout(() => showResults(true), 2000); // Game Over olarak bitir
+}
+}
+
+updateScore();
+buttons.forEach(btn => btn.disabled = true);
+}
+
+function updateScore() {
+scoreEl.textContent = score;
+}
+
+function showFeedback(msg, color, isPulse) {
+feedbackEl.textContent = msg;
+feedbackEl.style.color = color;
+feedbackEl.style.opacity = "1";
+if (isPulse) {
+feedbackEl.classList.add("pulse");
+}
+}
+
+function nextQuestion() {
+currentQuestionIndex++;
+if (currentQuestionIndex < questions.length) {
+renderQuestion();
+} else {
+showResults(false);
+}
+}
+
+function showResults(isGameOver) {
+gameScreen.style.display = "none";
+resultScreen.style.display = "flex";
+finalScoreEl.textContent = score;
+
+if (isGameOver) {
+// Canlar bittiği için oyun bitti
+resultIconEl.textContent = "💔";
+resultTitleEl.textContent = "Canların Bitti!";
+resultMessageEl.textContent = "Üzülme, tekrar dene ve rekorunu kır!";
+} else {
+// Sorular bittiği için oyun bitti
+resultTitleEl.textContent = "Test Tamamlandı!";
+if (score >= 100) {
+resultIconEl.textContent = "🚀";
+resultMessageEl.textContent = "İnanılmaz! Fen Bilimleri dehasısın!";
+} else if (score >= 70) {
+resultIconEl.textContent = "🌟";
+resultMessageEl.textContent = "Harika iş çıkardın, tebrikler!";
+} else {
+resultIconEl.textContent = "📚";
+resultMessageEl.textContent = "Biraz daha çalışırsan mükemmel olacak!";
+}
+}
+}
+
+function restartQuiz() {
+startScreen.style.display = "flex";
+resultScreen.style.display = "none";
+}
+
+</script>
+</body>
+</html>
